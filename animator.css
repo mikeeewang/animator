@@ -160,21 +160,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 
 .controls input { width: 100%; }
 
-.embroidery-controls {
-  align-items: center;
-  background: #151529;
-}
-
-.embroidery-controls .stitch-toggle,
-.embroidery-controls .thread-color {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.stitch-toggle input { width: auto; accent-color: #8ce2da; }
-.thread-color input { width: 32px; height: 24px; cursor: pointer; }
 
 .canvas-area {
   flex: 1;
@@ -221,3 +206,17 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: min(100cqw, 100cqh);
 }
 
+
+coordinate-studio { display: block; padding: 8px 14px; background: #151529; border-top: 1px solid #3a3a5e; }
+.studio-bar, .studio-settings, .studio-bar [role="group"] { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.studio-bar strong { margin-right: 8px; font-size: 14px; }
+.studio-bar button { background: #22223d; color: #dbd7ef; border: 1px solid #484767; border-radius: 5px; padding: 4px 8px; cursor: pointer; }
+.studio-bar button[aria-pressed="true"] { background: #8ce2da; color: #15212a; }
+.studio-settings { padding-top: 9px; gap: 6px 14px; }
+.studio-settings label { display: inline-flex; align-items: center; gap: 5px; }
+.studio-settings input { accent-color: #8ce2da; }
+.studio-settings output { min-width: 4ch; font-variant-numeric: tabular-nums; }
+.studio-settings small { color: #c7c4dc; }
+.studio-settings[hidden], .studio-settings [hidden] { display: none; }
+.animation-col:has(coordinate-studio:is([data-mode="Cylinder"],[data-mode="Sphere"])) canvas { cursor: grab; touch-action: none; }
+.animation-col:has(coordinate-studio:is([data-mode="Cylinder"],[data-mode="Sphere"])) canvas:active { cursor: grabbing; }
